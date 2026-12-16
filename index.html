@@ -195,7 +195,7 @@ body{font-size:16px}.wrap{max-width:1240px}.brand{font-weight:800;letter-spacing
     <div>
       <p>Soy ingeniero y técnico en perforaciones, con experiencia de campo en petróleo y gas y en minería. Me gusta resolver problemas, interpretar variables y coordinar equipos con foco en seguridad y desempeño. Trabajo bien en equipo y también solo cuando hace falta.</p>
       <ul>
-        <li>Ingeniero en Perforaciones (2023) y Técnico en Perforaciones (2019), Universidad Nacional de Salta.</li>
+        <li>Ingeniero en Perforaciones (2023) y Técnico en Perforaciones (2019), UNSa.</li>
         <li>Diplomatura en Gestión Minera, UCASAL (2024). Maestro Mayor de Obras (2013).</li>
         <li>Data Analytics, Coderhouse (2026). Maestría en Docencia Universitaria en curso.</li>
         <li>Inglés B2 y licencia de conducir B1.</li>
@@ -211,10 +211,17 @@ body{font-size:16px}.wrap{max-width:1240px}.brand{font-weight:800;letter-spacing
 .instituciones h3{line-height:1.15}
 .instituciones p{font-size:15px;line-height:1.5;margin:10px 0}
 .instituciones strong{display:inline-block;color:#07537a;background:#e6f3fa;padding:6px 10px;border-radius:5px}
-</style><section id="networking"><div class="head"><h2>Networking y membresías</h2><p>Participación profesional y vínculos con la comunidad técnica.</p></div><div class="instituciones">
-<article><img src="media/copaipa.png" alt="COPAIPA"><h3>COPAIPA · Salta</h3><p>Miembro asociado</p><p>DURAN, ESTEBAN EZEQUIEL<br>INGENIERO/A EN PERFORACIONES</p><strong>Matrícula N° M11624</strong></article>
-<article><img src="media/spe-patagonia.png" alt="SPE International, Patagonia Section"><h3>SPE Patagonia Section</h3><p>Miembro profesional y voluntario activo</p><p lang="en">Professional Member &amp; Active Volunteer</p></article>
-<article><img src="media/d69d0e96e4ec.webp" alt="Colegio de Ingenieros del Neuquén"><h3>Colegio de Ingenieros del Neuquén</h3><p>Miembro · Ley 2.990</p><a href="https://cinqn.org.ar/">Sitio institucional</a></article>
+ .cinta{overflow:hidden;background:white;border-radius:12px;border:1px solid var(--line)}
+.pista{display:flex;width:100%;animation:pasar 22s linear infinite}
+.marcas{display:flex;align-items:center;flex:0 0 100%;min-width:0}
+.marcas img{width:33.3333%;height:clamp(72px,11vw,112px);padding:12px 3%;object-fit:contain;box-sizing:border-box}
+@keyframes pasar{to{transform:translateX(-100%)}}
+#movimiento{display:block;margin:6px 0 12px auto;border:0;background:transparent;color:var(--accent);cursor:pointer;padding:9px;font-weight:bold}
+@media(prefers-reduced-motion:reduce){.pista{animation:none}#movimiento{display:none}}
+</style><section id="networking"><div class="head"><h2>Networking y membresías</h2><p>Participación profesional y vínculos con la comunidad técnica.</p></div><div class="cinta"><div class="pista"><div class="marcas"><img src="media/copaipa.png" alt="COPAIPA"><img src="media/spe-patagonia.png" alt="SPE International, Patagonia Section"><img src="media/d69d0e96e4ec.webp" alt="Colegio de Ingenieros del Neuquén"></div><div class="marcas" aria-hidden="true"><img src="media/copaipa.png" alt="COPAIPA"><img src="media/spe-patagonia.png" alt="SPE International, Patagonia Section"><img src="media/d69d0e96e4ec.webp" alt="Colegio de Ingenieros del Neuquén"></div></div></div><button type="button" id="movimiento">Pausar logos</button><div class="instituciones">
+<article><h3>COPAIPA</h3><p>Miembro asociado</p><p>DURAN, ESTEBAN EZEQUIEL<br>INGENIERO/A EN PERFORACIONES</p><strong>Matrícula N° M11624</strong></article>
+<article><h3>SPE Patagonia Section</h3><p>Miembro profesional y voluntario activo</p><p lang="en">Professional Member &amp; Active Volunteer</p></article>
+<article><h3>Colegio de Ingenieros del Neuquén</h3><p>Miembro · Ley 2.990</p><a href="https://cinqn.org.ar/">Sitio institucional</a></article>
 </div>
 <div class="membership"><img src="media/17d735404eb9.webp" alt="Encuentro profesional SPE y Argentina Texas"><div><h3>Encuentro de SPE y Argentina Texas</h3><p><a href="https://es.linkedin.com/posts/esteban-e-duran-1400481b8_gracias-spe-patagonia-section-por-formar-activity-7344075006550667265-hxw1">Ver publicación en LinkedIn</a></p></div></div><div class="membership" style="margin-top:26px;border-top:1px solid #8295a755;padding-top:26px"><img style="max-height:520px" src="media/c1d743421ab6.webp" alt="Esteban Durán junto a otro participante durante un encuentro profesional"><div><h3>Encuentros del sector energético</h3><p>En estos encuentros comparto experiencias de campo con colegas y conozco cómo trabajan otros equipos de la industria.</p><a class="btn p" href="https://lnkd.in/p/gM9DsEar" target="_blank" rel="noopener noreferrer">Ver publicación en LinkedIn ↗</a></div></div></section>
 <section id="brochure">
@@ -259,4 +266,4 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 });
 </script>
 
-</body></html>
+<script>document.getElementById('movimiento').onclick=function(){const track=document.querySelector('.pista');const pause=track.style.animationPlayState!=='paused';track.style.animationPlayState=pause?'paused':'running';this.textContent=pause?'Reanudar logos':'Pausar logos'}</script></body></html>
