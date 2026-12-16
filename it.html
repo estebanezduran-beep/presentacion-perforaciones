@@ -137,16 +137,29 @@ body{font-size:16px}.wrap{max-width:1240px}.brand{font-weight:800;letter-spacing
 @keyframes trade{to{transform:translateX(-50%)}}
 #mercado aside{border-top:1px solid #32475b;padding:6px 12px;color:#d1e1eb;font:12px/1.5 Arial;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #mercado a{color:inherit}#mercado button{margin-left:auto;background:none;color:#ffda46;border:1px solid #647e8d;border-radius:5px;padding:5px 10px;cursor:pointer}
-#mercado.stop .quotes{overflow:auto}#mercado.stop .tape{animation-play-state:paused}
+#mercado .stage{cursor:help;text-decoration:underline dotted;text-underline-offset:4px}#mercado.explain .tape{animation-play-state:paused}#credit{padding:12px 16px;background:#fff4c7;color:#092c43;font:15px/1.5 Arial}#mercado.stop .quotes{overflow:auto}#mercado.stop .tape{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.tape{animation:none}.quotes{overflow:auto}.tape>div+div,#mercado button{display:none}}
-</style><div id="mercado"><div class="quotes"><div class="tape"><div><span>BRENT SPOT · USD/BBL <b data-q="Brent">—</b></span><span>YPF · YPFD <b data-q="YPFD">—</b></span><span>VISTA · CEDEAR VIST <b data-q="VIST">—</b></span><span>HALLIBURTON · CEDEAR HAL <b data-q="HAL">—</b></span><span>SLB · CEDEAR <b data-q="SLB">—</b></span><span>PAE · Prezzo azionario non verificato</span><span>REFINOR · Prezzo azionario non verificato</span></div><div aria-hidden="true"><span>BRENT SPOT · USD/BBL <b data-q="Brent">—</b></span><span>YPF · YPFD <b data-q="YPFD">—</b></span><span>VISTA · CEDEAR VIST <b data-q="VIST">—</b></span><span>HALLIBURTON · CEDEAR HAL <b data-q="HAL">—</b></span><span>SLB · CEDEAR <b data-q="SLB">—</b></span><span>PAE · Prezzo azionario non verificato</span><span>REFINOR · Prezzo azionario non verificato</span></div></div></div><aside><span>Dati differiti · Consultazione <time>—</time></span><a href="https://data912.com/" target="_blank" rel="noopener">Data912</a> · <a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">EIA / FRED</a><button type="button">Pausa</button></aside></div>
+</style><div id="mercado"><div class="quotes"><div class="tape"><div><span class="stage" tabindex="0" role="button" aria-describedby="credit">Stadi di fratturazione · ARG <b class="fracnum">2743 · 2026-11</b> · FracStages ⓘ</span><span>BRENT SPOT · USD/BBL <b data-q="Brent">—</b></span><span>YPF · YPFD <b data-q="YPFD">—</b></span><span>VISTA · CEDEAR VIST <b data-q="VIST">—</b></span><span>HALLIBURTON · CEDEAR HAL <b data-q="HAL">—</b></span><span>SLB · CEDEAR <b data-q="SLB">—</b></span><span>PAE · Prezzo azionario non verificato</span><span>REFINOR · Prezzo azionario non verificato</span></div><div aria-hidden="true"><span class="stage" tabindex="-1" role="button" aria-describedby="credit">Stadi di fratturazione · ARG <b class="fracnum">2743 · 2026-11</b> · FracStages ⓘ</span><span>BRENT SPOT · USD/BBL <b data-q="Brent">—</b></span><span>YPF · YPFD <b data-q="YPFD">—</b></span><span>VISTA · CEDEAR VIST <b data-q="VIST">—</b></span><span>HALLIBURTON · CEDEAR HAL <b data-q="HAL">—</b></span><span>SLB · CEDEAR <b data-q="SLB">—</b></span><span>PAE · Prezzo azionario non verificato</span><span>REFINOR · Prezzo azionario non verificato</span></div></div></div><aside><span>Dati differiti · Consultazione <time>—</time></span><a href="https://data912.com/" target="_blank" rel="noopener">Data912</a> · <a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">EIA / FRED</a><a id="fracsource" href="https://www.fracstages.com/" target="_blank" rel="noopener" aria-describedby="credit">FracStages · Luciano Fucello ↗</a><button type="button">Pausa</button></aside><div role="tooltip" id="credit" hidden>Serie mensile dei bacini argentini pubblicata da Luciano Fucello su FracStages. © Luciano Fucello · Fundación Contactos Energéticos.</div></div>
 <script>
 (()=>{
-const box=document.querySelector('#mercado'),btn=box.querySelector('button'),lang=document.documentElement.lang
-btn.onclick=()=>{btn.textContent=box.classList.toggle('stop')?'Riprendi':'Pausa'}
+const box=document.querySelector('#mercado'),btn=box.querySelector('aside button'),lang=document.documentElement.lang
+const tip=box.querySelector('#credit')
+ const showTip=v=>{tip.hidden=!v;box.classList.toggle('explain',v)}
+ for(const el of box.querySelectorAll('.stage,#fracsource')){
+  el.onmouseenter=el.onfocus=()=>showTip(true)
+  el.onmouseleave=el.onblur=()=>showTip(false)
+  if(el.classList.contains('stage')){
+   el.onclick=()=>showTip(true)
+   el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();showTip(true)}}
+  }
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')showTip(false)})
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.stage,#fracsource'))showTip(false)})
+ btn.onclick=()=>{btn.textContent=box.classList.toggle('stop')?'Riprendi':'Pausa'}
 async function refresh(){
  try{
  const data=await (await fetch('/.netlify/functions/mercado')).json()
+ if(data.stages)box.querySelectorAll('.fracnum').forEach(x=>x.textContent=data.stages.count.toLocaleString(lang)+' · '+data.stages.period)
  const fmt=n=>n.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})
  box.querySelectorAll('[data-q]').forEach(el=>{
  const item=data[el.dataset.q]

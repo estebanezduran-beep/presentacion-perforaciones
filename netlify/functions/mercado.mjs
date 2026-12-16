@@ -18,6 +18,14 @@ export default async()=>{
   const [date,p]=last.split(',')
   if(+p>0)quotes.Brent={date,price:+p}
  }
- await Promise.allSettled([local('stocks',['YPFD']),local('cedears',['HAL','SLB','VIST']),brent()])
+ async function stages(){
+  const {records,meta}=JSON.parse(await load('https://www.fracstages.com/data.json'))
+  const {lastYear:y,lastMonth:m,totalFracs}=meta
+  if(!Number.isInteger(y)||!Number.isInteger(m)||m<1||m>12||y*100+m<202611||!records.every(r=>Number.isSafeInteger(r[5])&&r[5]>=0))return
+  if(records.reduce((n,r)=>n+r[5],0)!==totalFracs)return
+  const count=records.filter(r=>r[0]===y&&r[1]===m).reduce((n,r)=>n+r[5],0)
+  if(count>0)quotes.stages={count,period:y+'-'+String(m).padStart(2,'0')}
+ }
+ await Promise.allSettled([stages(),local('stocks',['YPFD']),local('cedears',['HAL','SLB','VIST']),brent()])
  return Response.json(quotes,{headers:{'Cache-Control':'public,max-age=60','Netlify-CDN-Cache-Control':'public,s-maxage=600,stale-while-revalidate=120'}})
 }
