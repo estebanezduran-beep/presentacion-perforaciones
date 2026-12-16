@@ -294,7 +294,25 @@ body{font-size:16px}.wrap{max-width:1240px}.brand{font-weight:800;letter-spacing
   <p style="font-size:0.9rem;margin-top:16px">I QR contengono solo il testo dell’alias e non sono codici di pagamento. Scansiona o copia un solo alias nella banca o nel portafoglio digitale. Verifica che il destinatario sia Esteban Durán prima di confermare. L’importo è libero.</p>
 </section>
 <section class="card-end" id="presentacion"><div class="head"><h2>Profilo professionale</h2><p>Biglietto da visita</p></div><img src="media/69cfc23f7c8c.png" alt="Presentación gráfica profesional de Esteban Durán"><p><a href="https://wa.me/5492994627419">WhatsApp</a> · <a href="https://www.linkedin.com/in/esteban-e-duran-1400481b8/">LinkedIn</a></p></section></main>
-<footer>Esteban Ezequiel Durán · Ingegnere di perforazione · Neuquén, Argentina</footer>
+<footer>Esteban Ezequiel Durán · Ingegnere di perforazione · Neuquén, Argentina<div hidden id="visits" style="font:14px var(--code);margin:12px auto"></div></footer><script>
+(async()=>{
+ try{
+ const api='/.netlify/functions/visitas'
+ let id=sessionStorage.getItem('visit-key')
+ if(!id){id=crypto.randomUUID();sessionStorage.setItem('visit-key',id)}
+ const first=!sessionStorage.getItem('counted')
+ const r=await fetch(api,first?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}:{cache:'no-store'})
+ if(!r.ok)return
+ const d=await r.json()
+ sessionStorage.setItem('counted','1')
+ if(d.visible&&Number.isInteger(d.total)){
+ const el=document.getElementById('visits')
+ el.textContent='Visite al profilo · '+d.total.toLocaleString(document.documentElement.lang)
+ el.hidden=false
+ }
+ }catch{}
+})()
+</script>
 </div>
 
 <script>

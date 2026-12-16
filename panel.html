@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Visitas | Esteban Durán</title>
+<style>body{margin:10vh auto;padding:20px;max-width:460px;background:#f1f5f8;color:#092c43;font:17px/1.5 Arial}main{background:white;border-top:5px solid #efb500;padding:24px;border-radius:12px}input,button{padding:12px;font:inherit;width:100%;box-sizing:border-box;margin:6px 0;border:1px solid #acbdc9;border-radius:6px}button{background:#092c43;color:white;cursor:pointer}strong{font:700 48px monospace;display:block}a{color:#006999}</style>
+<main>ESTEBAN DURÁN<h1>Visitas al perfil</h1><form><label>Clave privada<input type=password required autocomplete=current-password></label><button>Consultar visitas</button></form><p role=status></p><section hidden><strong></strong><span></span><button id=change></button><button id=refresh>Actualizar conteo</button><button id=exit>Salir</button></section><small>Una visita por pestaña durante la sesión. Cambiar de idioma o recargar conserva la misma visita. El panel no suma visitas.</small></main>
+<script>
+const q=s=>document.querySelector(s)
+let visible=false
+async function load(save=false){
+ q('p').textContent='Consultando…'
+ try{
+ const r=await fetch('/.netlify/functions/visitas',{method:save?'POST':'GET',headers:{Authorization:'Bearer '+q('input').value.trim(),'Content-Type':'application/json'},body:save?JSON.stringify({visible:!visible}):undefined,cache:'no-store'})
+ if(r.status===403)throw Error('Revisá la clave.')
+ const data=await r.json()
+ if(!Number.isInteger(data.total))throw Error()
+ visible=data.visible
+ q('form').hidden=true;q('section').hidden=false;q('p').textContent=''
+ q('strong').textContent=data.total.toLocaleString('es-AR')
+ q('span').textContent=visible?'Visible en el pie de página':'Oculto al público'
+ q('#change').textContent=visible?'Ocultar al público':'Mostrar al público'
+ }catch(e){q('p').textContent=e.message==='Revisá la clave.'?e.message:'No se pudo consultar el contador. Volvé a intentar.'}
+}
+q('form').onsubmit=e=>{e.preventDefault();load()}
+q('#change').onclick=()=>load(true);q('#refresh').onclick=()=>load();q('#exit').onclick=()=>{q('input').value='';location.reload()}
+</script></html>

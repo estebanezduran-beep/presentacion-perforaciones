@@ -294,7 +294,25 @@ body{font-size:16px}.wrap{max-width:1240px}.brand{font-weight:800;letter-spacing
   <p style="font-size:0.9rem;margin-top:16px">QR-коды содержат только текст псевдонима счёта и не предназначены для оплаты. Отсканируйте или скопируйте один псевдоним в приложение банка или кошелька. Перед подтверждением проверьте получателя Esteban Durán. Сумма добровольная.</p>
 </section>
 <section class="card-end" id="presentacion"><div class="head"><h2>Профессиональный профиль</h2><p>Визитная карточка</p></div><img src="media/69cfc23f7c8c.png" alt="Presentación gráfica profesional de Esteban Durán"><p><a href="https://wa.me/5492994627419">WhatsApp</a> · <a href="https://www.linkedin.com/in/esteban-e-duran-1400481b8/">LinkedIn</a></p></section></main>
-<footer>Esteban Ezequiel Durán · Инженер по бурению · Neuquén, Argentina</footer>
+<footer>Esteban Ezequiel Durán · Инженер по бурению · Neuquén, Argentina<div hidden id="visits" style="font:14px var(--code);margin:12px auto"></div></footer><script>
+(async()=>{
+ try{
+ const api='/.netlify/functions/visitas'
+ let id=sessionStorage.getItem('visit-key')
+ if(!id){id=crypto.randomUUID();sessionStorage.setItem('visit-key',id)}
+ const first=!sessionStorage.getItem('counted')
+ const r=await fetch(api,first?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}:{cache:'no-store'})
+ if(!r.ok)return
+ const d=await r.json()
+ sessionStorage.setItem('counted','1')
+ if(d.visible&&Number.isInteger(d.total)){
+ const el=document.getElementById('visits')
+ el.textContent='Посещения профиля · '+d.total.toLocaleString(document.documentElement.lang)
+ el.hidden=false
+ }
+ }catch{}
+})()
+</script>
 </div>
 
 <script>

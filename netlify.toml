@@ -1,0 +1,5 @@
+[build]
+  command = "mkdir -p public && cp -r *.html media public/"
+  publish = "public"
+[functions]
+  node_bundler = "esbuild"
